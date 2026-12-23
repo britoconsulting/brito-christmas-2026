@@ -1,0 +1,29 @@
+{
+  "name": "brito-christmas-film",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "score": "python3 scripts/score.py",
+    "studio": "remotion studio",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@fontsource/great-vibes": "5.3.1",
+    "@fontsource/montserrat": "5.3.1",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "typescript": "5.9.3"
+  }
+}
