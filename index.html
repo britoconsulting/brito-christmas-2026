@@ -6,17 +6,17 @@
 <title>Brito Family Christmas</title>
 
 <!-- Open Graph & Social Share Link Preview Metadata -->
-<meta name="description" content="Tap to break the wax seal and open our interactive 3D holiday greeting card from the Brito family.">
+<meta name="description" content="A little Christmas magic from the Brito family. Break the wax seal to open it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://britoconsulting.github.io/brito-christmas-2026/">
 <meta property="og:title" content="Merry Christmas from the Brito Family">
-<meta property="og:description" content="Tap to break the wax seal and open our interactive 3D holiday greeting card with music and animations.">
+<meta property="og:description" content="A little Christmas magic is waiting inside. Turn your sound on and break the seal. Lots of love from Barcelona.">
 <meta property="og:image" content="https://britoconsulting.github.io/brito-christmas-2026/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Merry Christmas from the Brito Family">
-<meta name="twitter:description" content="Tap to break the wax seal and open our interactive 3D holiday greeting card.">
+<meta name="twitter:description" content="A little Christmas magic is waiting inside. Turn your sound on and break the seal.">
 <meta name="twitter:image" content="https://britoconsulting.github.io/brito-christmas-2026/preview.png">
 
 <!-- Gold Star SVG Favicon -->
@@ -335,10 +335,10 @@
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
   }
 
-  /* Vintage Holiday Postage Stamp ("ORLANDO · 2026") */
+  /* Vintage Holiday Postage Stamp ("BARCELONA · 2026") */
   .postage-stamp {
     position: absolute;
-    top: 4.5%;
+    top: 24%;
     right: 4.5%;
     width: 13.5%;
     aspect-ratio: 0.84;
@@ -363,9 +363,9 @@
 
   .postage-stamp span {
     font-family: "Montserrat", sans-serif;
-    font-size: clamp(6.5px, 1.25cqw, 9px);
+    font-size: clamp(5px, 1.2cqw, 8px);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: var(--gold-light);
     text-align: center;
     line-height: 1.15;
@@ -684,6 +684,15 @@
     color: rgba(250, 244, 232, 0.94);
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
   }
+  .front .cover-names {
+    display: block;
+    margin-top: 0.1em;
+    font-family: "Great Vibes", cursive;
+    font-style: normal;
+    font-size: 1.65em;
+    letter-spacing: 0.01em;
+    color: #fce7ac;
+  }
 
   /* Cover SVG Micro-Animations */
   .star-twinkle { animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite alternate; }
@@ -998,7 +1007,7 @@
 
   .msg p.body-copy {
     margin: 0 0 4.5%;
-    font-size: clamp(11.5px, 3.45cqw, 20.5px);
+    font-size: clamp(13px, 3.9cqw, 23px);
     line-height: 1.42;
     font-weight: 500;
     color: var(--ink);
@@ -1330,9 +1339,92 @@
     }
     .msg .names { clip-path: none !important; }
   }
+
+  /* =====================================================================
+     0. THE FILM (rendered with Remotion, source in /video)
+     ===================================================================== */
+  .film {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: #02050d;
+    overflow: hidden;
+    transition: opacity 1.1s ease, visibility 0s linear 1.1s;
+    opacity: 0;
+    visibility: hidden;
+  }
+  body.film-on .film {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s ease;
+  }
+  .film-ambient, .film video, .film-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .film.fill video, .film.fill .film-poster { object-fit: cover; }
+  .film-ambient { object-fit: cover; filter: blur(38px) brightness(0.5); transform: scale(1.2); }
+  .film-poster { transition: opacity 0.25s linear; }
+  .film.playing .film-poster { opacity: 0; }
+  .film-start {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    padding: 0 0 max(5vh, env(safe-area-inset-bottom, 0px));
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .film-start span {
+    font: 600 clamp(12px, 1.5vmin + 5px, 16px) "Montserrat", sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2a1a05;
+    padding: 1.05em 2em;
+    border-radius: 999px;
+    background: linear-gradient(110deg, #e9bc62, #fff0c4 45%, #dba74a);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(252, 231, 172, 0.5);
+    animation: filmPulse 2.4s ease-out infinite;
+  }
+  .film-start:focus-visible { outline: none; }
+  .film-start:focus-visible span { outline: 3px solid #fff; outline-offset: 4px; }
+  @keyframes filmPulse {
+    70%, 100% { box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), 0 0 0 18px rgba(252, 231, 172, 0); }
+  }
+  .film-skip {
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top, 0px));
+    right: max(14px, env(safe-area-inset-right, 0px));
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(252, 231, 172, 0.4);
+    background: rgba(3, 9, 18, 0.55);
+    color: var(--gold-light);
+    font: 500 12px "Montserrat", sans-serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+  .film:not(.started) .film-skip, .film.started .film-start { display: none; }
+  @media (prefers-reduced-motion: reduce) { .film-start span { animation: none; } }
 </style>
 </head>
-<body class="stage-envelope">
+<body class="stage-envelope film-on">
+
+<!-- The film: first frame doubles as the sealed envelope, one tap plays it with sound -->
+<div class="film" id="film" role="region" aria-label="A Christmas greeting from the Brito family">
+  <img class="film-ambient" alt="" aria-hidden="true">
+  <video id="filmVideo" playsinline preload="auto"></video>
+  <img class="film-poster" alt="A green envelope sealed with red wax, from the Brito family in Barcelona, Christmas 2026">
+  <button class="film-start" id="filmStart" type="button"><span id="filmStartText">Break the seal</span></button>
+  <button class="film-skip" id="filmSkip" type="button">Skip to card</button>
+</div>
 
 <!-- Shared Inline SVG Cotton-Rag Paper Texture Filter -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1377,7 +1469,7 @@
           <svg viewBox="0 0 32 32">
             <path d="M16 3 L19.2 12 L28.5 12.6 L21.2 18.4 L23.5 27.5 L16 22.3 L8.5 27.5 L10.8 18.4 L3.5 12.6 L12.8 12 Z" fill="#fce7ac"/>
           </svg>
-          <span>ORLANDO<br>2026</span>
+          <span>BARCELONA<br>2026</span>
         </div>
 
         <div class="env-address" aria-hidden="true">
@@ -1421,7 +1513,7 @@
               <p class="body-copy msg-reveal" style="--rd: 0.78s;">
                 Wishing you a Christmas full of warmth, laughter and good company, and a bright, happy New Year ahead.
               </p>
-              <p class="cheers msg-reveal" style="--rd: 1.02s;">Cheers,</p>
+              <p class="cheers msg-reveal" style="--rd: 1.02s;">Lots of love from Barcelona,</p>
               <div class="sig-wrap">
                 <p class="names">Nathan, Liana, Reena and Neehal</p>
                 <span class="nib-glint" aria-hidden="true"></span>
@@ -1694,7 +1786,7 @@
               <div class="front-header">
                 <div class="front-kicker">Season's Greetings · 2026</div>
                 <h1>Merry Christmas</h1>
-                <p class="subtitle">from the Brito family</p>
+                <p class="subtitle">with love from<span class="cover-names">Nathan, Liana, Reena &amp; Neehal</span></p>
               </div>
             </div>
 
@@ -1812,8 +1904,8 @@
                   </g>
 
                   <g class="noel-group">
-                    <text x="150" y="114" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="500" letter-spacing="4" fill="#9b722b">JOYEUX</text>
-                    <text x="150" y="170" text-anchor="middle" font-family="Great Vibes, cursive" font-size="68" fill="url(#noelGold)">Noel</text>
+                    <text x="150" y="114" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10.5" font-weight="500" letter-spacing="4" fill="#9b722b">BON</text>
+                    <text x="150" y="170" text-anchor="middle" font-family="Great Vibes, cursive" font-size="60" fill="url(#noelGold)">Nadal</text>
                     <path d="M112 184 H188" stroke="#d9ac56" stroke-width="1" opacity="0.7"/>
                     <text x="150" y="201" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="500" letter-spacing="3.5" fill="#8c6728">✦ 2026 ✦</text>
                   </g>
@@ -1855,11 +1947,11 @@
         <span class="btn-label">Sparkle</span>
       </button>
 
-      <button class="btn btn-ghost btn-hidden" id="replayBtn" type="button" title="Replay envelope unboxing">
+      <button class="btn btn-ghost btn-hidden" id="replayBtn" type="button" title="Play the magic again">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/>
+          <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>
         </svg>
-        <span class="btn-label">Envelope</span>
+        <span class="btn-label">Play again</span>
       </button>
     </div>
   </div>
@@ -2240,6 +2332,7 @@
   };
 
   const tick = (t) => {
+    if (document.body.classList.contains("film-on") && !reducedMotion) { requestAnimationFrame(tick); return; }
     fxCtx.clearRect(0, 0, W, H);
     spCtx.clearRect(0, 0, W, H);
     gust *= 0.975;
@@ -2395,12 +2488,6 @@
     playSparkleChime(true);
   };
 
-  const replayEnvelope = () => {
-    clearTimeout(unboxTimer);
-    envelope.classList.remove("unboxing");
-    setStage("envelope");
-  };
-
   envelope.addEventListener("click", unboxEnvelope);
   envelope.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -2495,7 +2582,68 @@
     spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.45, 68);
     playSparkleChime(true);
   });
-  replayBtn.addEventListener("click", replayEnvelope);
+
+  /* =====================================================================
+     5. THE FILM (falls back to the paper envelope if the video cannot load)
+     ===================================================================== */
+  const film = document.getElementById("film");
+  const filmVideo = document.getElementById("filmVideo");
+  const filmStart = document.getElementById("filmStart");
+  const filmStartText = document.getElementById("filmStartText");
+  let filmShape = "";
+
+  const fitFilm = () => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    if (!film.classList.contains("started")) {
+      const shape = vh > vw ? "portrait" : "landscape";
+      if (shape !== filmShape) {
+        filmShape = shape;
+        film.querySelectorAll("img").forEach((img) => { img.src = `film/poster-${shape}.jpg`; });
+        filmVideo.src = `film/christmas-${shape}.mp4`;
+      }
+    }
+    // Fill the screen only when that trims less than a tenth of the picture
+    const a = filmShape === "portrait" ? 9 / 16 : 16 / 9, b = vw / vh;
+    film.classList.toggle("fill", Math.min(a / b, b / a) > 0.9);
+  };
+
+  const closeFilm = (next) => {
+    if (!document.body.classList.contains("film-on")) return;
+    document.body.classList.remove("film-on");
+    setStage(next);
+    const from = filmVideo.volume, t0 = performance.now();
+    const fade = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / 900);
+      filmVideo.volume = from * (1 - k);
+      if (k < 1) return;
+      clearInterval(fade);
+      filmVideo.pause();
+      filmVideo.volume = 1;
+      film.classList.remove("started", "playing");
+      fitFilm();
+    }, 40);
+    primaryBtn.focus({ preventScroll: true });
+  };
+
+  const playFilm = () => {
+    if (musicPlaying) setMusic(false);
+    document.body.classList.add("film-on");
+    film.classList.add("started");
+    filmVideo.currentTime = 0;
+    filmVideo.play().catch(() => {
+      film.classList.remove("started", "playing");
+      filmStartText.textContent = "Tap to play";
+    });
+  };
+
+  fitFilm();
+  window.addEventListener("resize", fitFilm);
+  filmStart.addEventListener("click", playFilm);
+  filmVideo.addEventListener("playing", () => film.classList.add("playing"));
+  filmVideo.addEventListener("ended", () => closeFilm("closed"));
+  filmVideo.addEventListener("error", () => closeFilm("envelope"));
+  document.getElementById("filmSkip").addEventListener("click", () => closeFilm("closed"));
+  replayBtn.addEventListener("click", playFilm);
 
   // Desktop 3D Cover Hover Tilt + Open-Card Stardust Trail
   let lastTrail = 0;
