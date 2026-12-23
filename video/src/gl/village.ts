@@ -229,14 +229,30 @@ const buildTrain = () => {
   for (let i = 0; i < 5; i++) {
     const p = new Parts();
     const col: RGB = [[0.42, 0.03, 0.035], [0.03, 0.18, 0.11], [0.42, 0.03, 0.035], [0.55, 0.33, 0.07], [0.03, 0.18, 0.11]][i] as RGB;
-    p.add(box(0.96, 0.38, 0.34), col, 0, 0.37);
+    p.add(box(0.96, 0.44, 0.34), col, 0, 0.40);
     p.add(box(0.98, 0.03, 0.36), GOLD, 0, 0.23);
-    p.add(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 16, 1, false, 0, Math.PI), SNOW, 0, 0.53, 0, 0, 0, Math.PI / 2);
-    for (let j = 0; j < 4; j++) for (const k of [-1, 1]) p.add(box(0.15, 0.17, 0.01), WARM, -0.345 + j * 0.23, 0.41, k * 0.176, 0, 0, 0, 1.2);
+    p.add(new THREE.CylinderGeometry(0.2, 0.2, 1.0, 16, 1, false, 0, Math.PI), SNOW, 0, 0.60, 0, 0, 0, Math.PI / 2);
+    for (let j = 0; j < 4; j++) for (const k of [-1, 1]) p.add(box(0.15, 0.13, 0.01), WARM, -0.345 + j * 0.23, 0.53, k * 0.176, 0, 0, 0, 1.2);
     wheels(p, [-0.32, -0.18, 0.18, 0.32], 0.07);
     cars.push(p.build());
   }
   return cars;
+};
+
+/** Carriage order from the engine back, so the train reads left to right: Nathan Liana Reena Neehal Brito. */
+const CARRIAGES = ['Brito', 'Neehal', 'Reena', 'Liana', 'Nathan'];
+const nameplate = (name: string) => {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 224;
+  const x = c.getContext('2d')!;
+  const gold = x.createLinearGradient(0, 30, 0, 200);
+  gold.addColorStop(0, '#fff3cf'); gold.addColorStop(0.5, '#f6cf7c'); gold.addColorStop(1, '#d99a3a');
+  x.fillStyle = 'rgba(10,8,12,.62)'; x.strokeStyle = x.shadowColor = '#e9b85c';
+  x.lineWidth = 7; x.beginPath(); x.roundRect(8, 8, 1008, 208, 34); x.fill(); x.stroke();
+  x.fillStyle = gold; x.font = '600 146px Montserrat'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.letterSpacing = '16px';
+  x.fillText(name.toUpperCase(), 520, 119);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 16; t.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshBasicMaterial({map: t, transparent: true, polygonOffset: true, polygonOffsetFactor: -2});
 };
 
 const pineGeometry = () => {
@@ -394,6 +410,10 @@ export const buildVillage = (o: {moon: THREE.Vector3; portrait: boolean}) => {
   const smoke = chimneys.flatMap((c, i) => Array.from({length: i === 0 ? 14 : 8}, (_, k) => ({s: puff([0.26, 0.31, 0.42]), c, k: k / (i === 0 ? 14 : 8), hero: i === 0, q: hash(i, k)})));
   const steam = Array.from({length: 40}, (_, k) => ({s: puff([0.52, 0.52, 0.6]), k, q: hash(k, 8)}));
   const train = buildTrain().map((g) => { const m = new THREE.Mesh(g, mat); scene.add(m); return m; });
+  CARRIAGES.forEach((name, i) => {
+    const plate = nameplate(name);
+    for (const k of [1, -1]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.197), plate); s.position.set(0, 0.345, k * 0.181); s.rotation.y = k > 0 ? 0 : Math.PI; train[i + 1].add(s); }
+  });
   const lampGlow = glow('#ffdca0', 1.1, 0.9);
   scene.add(lampGlow);
 

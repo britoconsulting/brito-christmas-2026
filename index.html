@@ -6,17 +6,17 @@
 <title>Brito Family Christmas</title>
 
 <!-- Open Graph & Social Share Link Preview Metadata -->
-<meta name="description" content="Break the wax seal for a Christmas film from the Brito family, then open our interactive card.">
+<meta name="description" content="A little Christmas magic from the Brito family. Break the wax seal to open it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://britoconsulting.github.io/brito-christmas-2026/">
 <meta property="og:title" content="Merry Christmas from the Brito Family">
-<meta property="og:description" content="Break the wax seal for a Christmas film with music, then open our interactive card. Lots of love from Barcelona.">
+<meta property="og:description" content="A little Christmas magic is waiting inside. Turn your sound on and break the seal. Lots of love from Barcelona.">
 <meta property="og:image" content="https://britoconsulting.github.io/brito-christmas-2026/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Merry Christmas from the Brito Family">
-<meta name="twitter:description" content="Break the wax seal for a Christmas film with music, then open our interactive card.">
+<meta name="twitter:description" content="A little Christmas magic is waiting inside. Turn your sound on and break the seal.">
 <meta name="twitter:image" content="https://britoconsulting.github.io/brito-christmas-2026/preview.png">
 
 <!-- Gold Star SVG Favicon -->
@@ -683,6 +683,15 @@
     letter-spacing: 0.04em;
     color: rgba(250, 244, 232, 0.94);
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  }
+  .front .cover-names {
+    display: block;
+    margin-top: 0.1em;
+    font-family: "Great Vibes", cursive;
+    font-style: normal;
+    font-size: 1.65em;
+    letter-spacing: 0.01em;
+    color: #fce7ac;
   }
 
   /* Cover SVG Micro-Animations */
@@ -1409,7 +1418,7 @@
 <body class="stage-envelope film-on">
 
 <!-- The film: first frame doubles as the sealed envelope, one tap plays it with sound -->
-<div class="film" id="film" role="region" aria-label="Brito family Christmas film">
+<div class="film" id="film" role="region" aria-label="A Christmas greeting from the Brito family">
   <img class="film-ambient" alt="" aria-hidden="true">
   <video id="filmVideo" playsinline preload="auto"></video>
   <img class="film-poster" alt="A green envelope sealed with red wax, from the Brito family in Barcelona, Christmas 2026">
@@ -1777,7 +1786,7 @@
               <div class="front-header">
                 <div class="front-kicker">Season's Greetings · 2026</div>
                 <h1>Merry Christmas</h1>
-                <p class="subtitle">from the Brito family</p>
+                <p class="subtitle">with love from<span class="cover-names">Nathan, Liana, Reena &amp; Neehal</span></p>
               </div>
             </div>
 
@@ -1938,11 +1947,11 @@
         <span class="btn-label">Sparkle</span>
       </button>
 
-      <button class="btn btn-ghost btn-hidden" id="replayBtn" type="button" title="Watch the film again">
+      <button class="btn btn-ghost btn-hidden" id="replayBtn" type="button" title="Play the magic again">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>
         </svg>
-        <span class="btn-label">Watch film</span>
+        <span class="btn-label">Play again</span>
       </button>
     </div>
   </div>

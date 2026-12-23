@@ -47,8 +47,8 @@ export const makeArrival: MakeWorld = ({aspect, portrait}) => {
         track([[0, 34], [2.3, 21], [4.3, 12.2], [6.4, portrait ? 9.2 : 8.2], [8.0, portrait ? 8.4 : 7.4], [9.6, portrait ? 8 : 7]], t),
       );
       camera.up.set(Math.sin(track([[0, 0], [2.8, 0.09], [5, -0.05], [7.4, 0]], t)), 1, 0);
-      camera.lookAt(track([[0, -2], [2.3, -3], [4.3, -1.2], [6.4, 0], [9.6, 0.2]], t), track([[0, 3.6], [2.3, 1.7], [4.3, 1.5], [6.4, 1.5], [8.0, 2.4], [9.6, 6.6]], t), track([[0, -8], [2.3, -2], [4.3, 0], [6.4, 1], [9.6, -5]], t));
-      v.update(t, (q) => -9.5 + (q - 2.6) * 3.1);
+      camera.lookAt(track([[0, -2], [2.3, -3], [4.3, -1.2], [6.4, 0], [9.6, 0.2]], t), track([[0, 3.6], [2.3, 1.7], [4.3, 1.3], [6.4, portrait ? 1.35 : 0.98], [7.1, portrait ? 1.6 : 1.2], [8.2, 2.7], [9.6, 6.6]], t), track([[0, -8], [2.3, -2], [4.3, 0], [6.4, 1], [9.6, -5]], t));
+      v.update(t, (q) => (portrait ? -9.5 : -8.1) + (q - 2.6) * 3.1);
       // Santa crosses the moon above the red cottage
       const across = new THREE.Vector3(1, 0, 0);
       v.santa(t, (q) => (q < 3.4 || q > 9.6 ? null : new THREE.Vector3().copy(camera.position).addScaledVector(m, 60).addScaledVector(across, (q - 7.1) * (portrait ? 6 : 8)).add(new THREE.Vector3(0, (q - 7.1) * 1.3 + Math.sin(q * 2) * 0.4, 0))), portrait ? 11 : 13, camera);
